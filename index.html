@@ -59,7 +59,7 @@ function show(){
   const now=new Date();
   if(now<XMAS){
     const days=Math.ceil((XMAS-new Date(now.getFullYear(),now.getMonth(),now.getDate()))/864e5);
-    msg.innerHTML='<h1>No peeking!</h1><p>This gift reveals who it’s for on Christmas morning.</p><span class="days">'+days+'</span><p>'+(days===1?'sleep':'sleeps')+' to go</p><span class="num">Gift #'+g[0]+'</span>';
+    msg.innerHTML='<h1>No peeking!</h1><p>This gift reveals who it’s for on Christmas morning.</p><span class="days">'+days+'</span><p>'+(days===1?'sleep':'sleeps')+' to go</p>';
     return;
   }
   const name=dec(g[1],code);
