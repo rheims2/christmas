@@ -1,0 +1,73 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Whose gift is it?</title>
+<meta name="claude:search" content="A festive Christmas gift-tag reveal page. Scanning a QR gift tag opens it; before Christmas morning it says no peeking with a countdown, and on Christmas it reveals in big letters who the present is for. Deep green and red holiday look with a drawn wrapped present.">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Mountains+of+Christmas:wght@700&family=Nunito:wght@600;800&display=swap" rel="stylesheet">
+<style>
+:root{color-scheme:light dark;--bg:light-dark(#0f4d33,#0a2e1f);--ink:#fff8ec;--red:#e0312b;--gold:#f4c24d;--soft:light-dark(#d6eadf,#b9d3c5)}
+:root[data-theme=light]{color-scheme:light}:root[data-theme=dark]{color-scheme:dark}
+*{box-sizing:border-box;min-width:0}
+html,body{height:100%}
+body{margin:0;background:var(--bg);color:var(--ink);font:17px/1.5 Nunito,system-ui,sans-serif;overflow-x:clip;display:grid;place-items:center;text-align:center}
+h1{font:700 clamp(40px,11vw,76px)/1.05 "Mountains of Christmas",Georgia,serif;margin:.1em 0}
+p{margin:.4em auto;max-width:30ch;color:var(--soft)}
+@media (prefers-reduced-motion:reduce){*,*::before,*::after{animation:none!important;transition:none!important}}
+</style>
+</head>
+<body>
+<style>
+main{padding:24px 18px;width:100%;max-width:560px}
+svg{width:min(62vw,260px);height:auto;display:block;margin:0 auto 6px}
+#lid{transform-origin:100px 70px;transition:transform .8s cubic-bezier(.3,1.6,.5,1)}
+.open #lid{transform:translateY(-28px) rotate(-12deg)}
+#who{font-size:clamp(56px,17vw,112px);color:var(--gold);display:block;margin-top:.05em}
+.num{display:inline-block;margin-top:14px;padding:6px 14px;border-radius:99px;background:rgba(255,255,255,.12);font-weight:800;font-size:15px}
+.days{font:700 64px/1 "Mountains of Christmas",Georgia,serif;color:var(--gold);display:block;margin-top:8px}
+.pop{animation:pop .7s cubic-bezier(.3,1.6,.5,1) both .35s}
+@keyframes pop{from{transform:scale(.3);opacity:0}}
+</style>
+<main id="box">
+  <svg viewBox="0 0 200 190" aria-hidden="true">
+    <rect x="30" y="80" width="140" height="100" rx="6" fill="#e0312b"/>
+    <rect x="90" y="80" width="20" height="100" fill="#f4c24d"/>
+    <g id="lid">
+      <rect x="20" y="58" width="160" height="28" rx="6" fill="#c2231e"/>
+      <rect x="90" y="58" width="20" height="28" fill="#f4c24d"/>
+      <path d="M100 58c-14-30-48-30-40-8 5 12 28 9 40 8zM100 58c14-30 48-30 40-8-5 12-28 9-40 8z" fill="#f4c24d"/>
+      <circle cx="100" cy="56" r="8" fill="#e8ad2c"/>
+    </g>
+  </svg>
+  <div id="msg"><h1>Whose gift is it?</h1><p>Scan a gift tag to find out.</p></div>
+</main>
+<script>
+{
+const D={"zzcp9n":[1,"MRsKBFUXFA=="],"pdjsy3":[2,"OwUDBxVKHg=="],"sj7xgn":[3,"Pw9PEQ=="],"ya2259":[4,"NQRKWw=="],"je6pbv":[5,"IQRfBA4PBA=="],"cauc2h":[6,"JwAbClcE"],"94ny8s":[7,"dVEWEA=="],"wuzerv":[8,"PBAWFhcP"],"sgq8eg":[9,"OAIdSwAe"],"rftnp2":[10,"PAkVBg=="],"3vqfp8":[11,"fRkQDg=="],"cr2vjh":[12,"LxdKHw=="],"cwxcdp":[13,"JxYWCgEc"],"95bbq4":[14,"fkcDARQ="],"urh64k":[15,"MRMGX1EH"],"t9tqd7":[16,"P1gdBQhOGg=="],"zc8v8x":[17,"MQJRAlQBFA=="],"mb4m5f":[18,"IQdMBA=="],"wtcr6c":[19,"PBEPAVMa"],"ewdjuc":[20,"KxgFAg=="],"vpbnv8":[21,"MQIDDRM="],"zdaygj":[22,"MQENCgIT"],"7xdzvv":[23,"fB0ICRMP"],"4uehhy":[24,"ehoEAA=="],"2ehrcp":[25,"dRcJEQY="],"4epamp":[26,"egoRCQ=="],"m9fevj":[27,"KksHBhM="],"uw8cpz":[28,"MRZWChUW"],"7r2gje":[29,"cxNcDg8J"],"npxc68":[30,"KQIZAFM="]};
+const XMAS=new Date(2026,11,25);
+const box=document.getElementById('box'),msg=document.getElementById('msg');
+const dec=(enc,c)=>[...atob(enc)].map((ch,i)=>String.fromCharCode(ch.charCodeAt(0)^c.charCodeAt(i%6))).join('');
+function show(){
+  const code=location.hash.slice(1).toLowerCase(),g=D[code];
+  box.classList.remove('open');
+  if(!code){msg.innerHTML='<h1>Whose gift is it?</h1><p>Scan a gift tag to find out.</p>';return}
+  if(!g){msg.innerHTML='<h1>Hmm…</h1><p>Santa doesn’t recognize this tag. Try scanning it again.</p>';return}
+  const now=new Date();
+  if(now<XMAS){
+    const days=Math.ceil((XMAS-new Date(now.getFullYear(),now.getMonth(),now.getDate()))/864e5);
+    msg.innerHTML='<h1>No peeking!</h1><p>This gift reveals who it’s for on Christmas morning.</p><span class="days">'+days+'</span><p>'+(days===1?'sleep':'sleeps')+' to go</p><span class="num">Gift #'+g[0]+'</span>';
+    return;
+  }
+  const name=dec(g[1],code);
+  box.classList.add('open');
+  msg.innerHTML='<h1>This one’s for</h1><h1 id="who" class="pop"></h1><span class="num">Gift #'+g[0]+'</span>';
+  document.getElementById('who').textContent=name+'!';
+}
+addEventListener('hashchange',show);
+show();
+}
+</script>
+</body>
+</html>
