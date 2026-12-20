@@ -4,7 +4,7 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <title>Whose gift is it?</title>
-<meta name="claude:search" content="A festive Christmas gift-tag reveal page. Scanning a QR gift tag opens it; before Christmas morning it says no peeking with a countdown, and on Christmas it reveals in big letters who the present is for. Deep green and red holiday look with a drawn wrapped present.">
+<meta name="claude:search" content="A festive Christmas gift-tag reveal page. Scanning a QR gift tag opens it; before Christmas morning it says no peeking with a countdown, and on Christmas it reveals in big letters only the name of who the present is for. Deep green and red holiday look with a drawn wrapped present.">
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link href="https://fonts.googleapis.com/css2?family=Mountains+of+Christmas:wght@700&family=Nunito:wght@600;800&display=swap" rel="stylesheet">
 <style>
@@ -27,6 +27,8 @@ svg{width:min(62vw,260px);height:auto;display:block;margin:0 auto 6px}
 #who{font-size:clamp(56px,17vw,112px);color:var(--gold);display:block;margin-top:.05em}
 .num{display:inline-block;margin-top:14px;padding:6px 14px;border-radius:99px;background:rgba(255,255,255,.12);font-weight:800;font-size:15px}
 .days{font:700 64px/1 "Mountains of Christmas",Georgia,serif;color:var(--gold);display:block;margin-top:8px}
+.mc{display:inline-block;margin-top:18px;padding:8px 22px;border-radius:99px;background:var(--red);font:700 clamp(26px,7vw,40px)/1.2 "Mountains of Christmas",Georgia,serif}
+.mc.pop{animation-delay:.9s}
 .pop{animation:pop .7s cubic-bezier(.3,1.6,.5,1) both .35s}
 @keyframes pop{from{transform:scale(.3);opacity:0}}
 </style>
@@ -62,7 +64,7 @@ function show(){
   }
   const name=dec(g[1],code);
   box.classList.add('open');
-  msg.innerHTML='<h1>This one’s for</h1><h1 id="who" class="pop"></h1><span class="num">Gift #'+g[0]+'</span>';
+  msg.innerHTML='<h1>This one’s for</h1><h1 id="who" class="pop"></h1><span class="mc pop">Merry Christmas!</span>';
   document.getElementById('who').textContent=name+'!';
 }
 addEventListener('hashchange',show);
